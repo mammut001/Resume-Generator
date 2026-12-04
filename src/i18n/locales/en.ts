@@ -58,6 +58,7 @@ export const en = {
     actionVerbsHint: 'Use strong verbs and the XYZ formula: Accomplished [X], measured by [Y], by doing [Z].',
     copyTemplate: 'Copy formula',
     copiedToClipboard: 'Copied to clipboard',
+    textStats: 'Words: {{words}} · Characters: {{characters}}',
   },
   documents: {
     label: 'Resumes',
