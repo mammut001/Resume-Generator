@@ -58,6 +58,7 @@ export const zhCN = {
     actionVerbsHint: '使用强动词与 XYZ 公式：通过做 [Z] 达成 [X]，以 [Y] 衡量。',
     copyTemplate: '复制公式',
     copiedToClipboard: '已复制到剪贴板',
+    textStats: '词数：{{words}} · 字符数：{{characters}}',
   },
   documents: {
     label: '简历文档',

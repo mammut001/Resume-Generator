@@ -55,6 +55,7 @@ import { PdfDocumentAnalysis, PdfIntakeResponse, PdfSelectionRequiredResponse, R
 import { accentPaletteOptions, densityOptions, isValidHexColor, pageSizeOptions, typographyOptions } from '../data/resumeDesign';
 import { resolveTemplateId, resumeTemplates } from '../data/resumeTemplates';
 import { formatError } from '../lib/formatError';
+import { getResumeTextStats } from '../lib/resumeTextStats';
 import { formatIntakeWarningMessage } from '../lib/formatIntakeWarning';
 import { formatPdfSignalMessage } from '../lib/formatPdfSignal';
 import { formatLocaleDateTime } from '@/lib/formatLocaleDate';
@@ -162,6 +163,7 @@ export function ResumeEditorPanel({
 
           <TabsContent value="content" className="m-0 space-y-3.5 p-5">
             {isStarterContent ? <ContextHint title={t('onboarding.context.contentTitle')} description={t('onboarding.context.contentDescription')} /> : null}
+            <ResumeTextStatsIndicator />
             <BasicsSection />
             <SummarySection />
             <ExperienceSection />
@@ -978,6 +980,18 @@ function FirstRunWelcomePanel({
         {t('onboarding.tailorLater')}
       </button>
     </section>
+  );
+}
+
+function ResumeTextStatsIndicator() {
+  const resume = useResumeGeneratorStore(state => state.resume);
+  const { t } = useI18n();
+  const stats = React.useMemo(() => getResumeTextStats(resume), [resume]);
+
+  return (
+    <p className="px-1 text-xs tabular-nums text-slate-500 dark:text-slate-400" data-testid="resume-text-stats">
+      {t('editor.textStats', { words: stats.words, characters: stats.characters })}
+    </p>
   );
 }
 
